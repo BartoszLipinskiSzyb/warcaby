@@ -1,0 +1,55 @@
+@startuml request
+hide empty members
+'hide [<<stereotype>> or alias] [empty members,members,empty attributes,attributes,empty methods,methods,circle,stereotype,class,interface,enum]
+abstract class Request {
+    -caller: Client
+    -receiver: Server
+    {abstract} toJSON(): String
+    send(): void    
+    getCaller(): Client
+    getReceiver(): Server
+}
+
+class MoveRequest {
+    move: Move
+}
+
+class MessageRequest {
+    text: String
+}
+
+class JoinGameRequest {
+
+}
+
+class CreateGameRequest {
+
+}
+
+MoveRequest --|> Request
+MessageRequest --|> Request
+JoinGameRequest --|> Request
+CreateGameRequest --|> Request
+
+abstract class NetworkNode {
+    ip: String
+}
+class Server {
+}
+
+class Client {
+    player: Player
+}
+
+class Player {
+    nickname: String
+}
+
+Server --|> NetworkNode
+Client --|> NetworkNode
+
+Client --> Player
+
+Request --> Server
+Request --> Client
+@enduml
