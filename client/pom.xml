@@ -99,9 +99,6 @@
               </goals>
             </execution>
           </executions>
-          <configuration>
-            <mainClass>pwr.student.tp.App</mainClass>
-          </configuration>
         </plugin>
       </plugins>
     </pluginManagement>
