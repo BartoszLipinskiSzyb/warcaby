@@ -100,7 +100,7 @@
             </execution>
           </executions>
           <configuration>
-            <mainClass>pwr.student.tp.App</mainClass>
+            <mainClass>pwr.student.tp.Server</mainClass>
           </configuration>
         </plugin>
       </plugins>
