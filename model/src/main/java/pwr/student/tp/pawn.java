@@ -4,6 +4,7 @@ public class pawn extends pwr.student.tp.piece
 {
     public pawn(Color color) {
         this.color = color;
+        to_be_taken = false;
         if (color == Color.WHITE) {
             this.text_value = "w";
         } else {

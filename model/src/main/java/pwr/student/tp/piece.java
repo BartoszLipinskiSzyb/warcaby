@@ -5,6 +5,7 @@ public class piece {
         WHITE, BLACK
     }
     Color color;
+    boolean to_be_taken;
     String text_value;
     public String getTextValue() {
         return text_value;
