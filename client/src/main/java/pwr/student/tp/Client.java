@@ -5,6 +5,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
+import pwr.student.tp.requests.Request;
 import pwr.student.tp.responses.Response;
 
 public abstract class Client {
@@ -25,11 +26,11 @@ public abstract class Client {
         return true;
     }
 
-    public String sendMessage(String msg) {
-        out.println(msg);
-        String resp = null;
+    public Response sendMessage(Request req) {
+        out.println(req.toCSV());
+        Response resp = null;
         try {
-            resp = in.readLine();
+            resp = Response.fromCSV(in.readLine());
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

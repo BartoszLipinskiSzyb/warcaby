@@ -105,7 +105,12 @@
             </execution>
           </executions>
           <configuration>
-            <mainClass>pwr.student.tp.CLIClient</mainClass>
+              <mainClass>pwr.student.tp.CLIClient</mainClass>
+              <arguments>
+                <!-- TODO: parametryzacja w aplikacji -->
+                <argument>127.0.0.1</argument>
+                <argument>54321</argument>
+              </arguments>
           </configuration>
         </plugin>
       </plugins>

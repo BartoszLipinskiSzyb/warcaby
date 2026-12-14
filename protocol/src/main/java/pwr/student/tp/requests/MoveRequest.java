@@ -1,10 +1,10 @@
 package pwr.student.tp.requests;
 
-public class MoveRequest extends Request {
+public class MoveRequest implements Request {
     private Move move;
 
-    public MoveRequest(Move move) {
-        this.move = move;
+    public MoveRequest(int xFrom, int yFrom, int xTo, int yTo) {
+        this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));
     }
 
     // temporary
@@ -12,14 +12,24 @@ public class MoveRequest extends Request {
         private Point from;
         private Point to;
 
-        private final class Point {
-            public int x;
-            public int y;
+        public Move(Point from, Point to) {
+            this.from = from;
+            this.to = to;
+        }
+
+    }
+    private final class Point {
+        private int x;
+        private int y;
+
+        public Point(int x, int y) {
+            this.x = x;
+            this.y = y;
         }
     }
 
     @Override
-    protected String toCSV() {
-        return this.move.from.x + "," + this.move.from.y + "," + this.move.to.x + "," + this.move.to.y + ";";
+    public String toCSV() {
+        return "move," + this.move.from.x + "," + this.move.from.y + "," + this.move.to.x + "," + this.move.to.y + ";";
     }
-}
+}   
