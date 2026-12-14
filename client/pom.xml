@@ -44,6 +44,11 @@
       <artifactId>junit-jupiter-params</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>pwr.student.tp</groupId>
+      <artifactId>protocol</artifactId>
+      <version>1.0-SNAPSHOT</version>
+    </dependency>
   </dependencies>
 
   <build>
@@ -100,7 +105,7 @@
             </execution>
           </executions>
           <configuration>
-            <mainClass>pwr.student.tp.Client</mainClass>
+            <mainClass>pwr.student.tp.CLIClient</mainClass>
           </configuration>
         </plugin>
       </plugins>
