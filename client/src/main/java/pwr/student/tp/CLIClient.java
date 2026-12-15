@@ -8,6 +8,8 @@ import pwr.student.tp.requests.*;
 
 public class CLIClient extends Client {
     private static final String CONSOLE_PROMPT_SYMBOL = "> ";
+    private static final String IFS = " ";
+
     public static void main(String[] args) {
         String ip = args[0];
         int port = Integer.parseInt(args[1]);
@@ -32,8 +34,11 @@ public class CLIClient extends Client {
     }
 
     private Request processUserInput(String userInput) {
+        userInput = userInput.replaceAll("\\s+", " ");
+        String[] splitted = userInput.split(IFS);
+
         Request req = null;
-        String[] splitted = userInput.split(" ");
+        // TODO: use request factory
         switch (splitted[0]) {
             case "create":
             case "c":
@@ -58,6 +63,7 @@ public class CLIClient extends Client {
             case "move":
             case "m":
                 if (splitted.length != 5) {
+                    System.out.println("Usage: move xFrom yFrom xTo yTo");
                     break;
                 }
                 try {

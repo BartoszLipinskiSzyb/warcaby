@@ -7,11 +7,22 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
+import pwr.student.tp.requests.CreateGameRequest;
+import pwr.student.tp.requests.JoinGameRequest;
+import pwr.student.tp.requests.MessageRequest;
+import pwr.student.tp.requests.MoveRequest;
+import pwr.student.tp.requests.Request;
+
 public class Server {
     private ServerSocket serverSocket;
+    private RequestParser rp;
 
     public static void main(String[] args) {
         Server s = new Server();
+        s.rp = new RequestParser().register("join", JoinGameRequest::fromCSV)
+                                  .register("create", CreateGameRequest::fromCSV)
+                                  .register("move", MoveRequest::fromCSV)
+                                  .register("message", MessageRequest::fromCSV);
         s.start(54321);
     }
 
@@ -24,7 +35,7 @@ public class Server {
 
         while (true) {
             try {
-                new ClientHandler(serverSocket.accept()).start();
+                new ClientHandler(serverSocket.accept(), this).start();
             } catch (IOException e) {
                 System.out.println("Error while accepting client connection: " + e.getMessage());
             }
@@ -41,27 +52,42 @@ public class Server {
 
     private static class ClientHandler extends Thread {
         private Socket clientSocket;
+        private BufferedReader in;
+        private PrintWriter out;
+        private Server s;
 
-        public ClientHandler(Socket socket) {
+        public ClientHandler(Socket socket, Server s) {
             this.clientSocket = socket;
+            this.s = s;
         }
 
         public void run() {
-            PrintWriter out;
+            if(!setupStreams()) {
+                return;
+            }
+
+            clientLoop();   
+
+            closeConnection();
+        }
+
+        private boolean setupStreams() {
             try {
                 out = new PrintWriter(clientSocket.getOutputStream(), true);
             } catch (IOException e) {
                 System.out.println("Error while getting output stream to client: " + e.getMessage());
-                return;
+                return false;
             }
-            BufferedReader in;
             try {
                 in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
             } catch (IOException e) {
                 System.out.println("Error while getting input stream from client: " + e.getMessage());
-                return;
+                return false;
             }
-            
+            return true;
+        }
+
+        private void clientLoop() {
             String inputLine = "";
             while (true) {
                 try {
@@ -75,13 +101,16 @@ public class Server {
                     break;
                 }
 
-                if (".".equals(inputLine)) {
-                    out.println("bye");
-                    break;
-                }
-                out.println(inputLine);
-            }
+                System.out.println(inputLine);
+                Request clientRequest = s.rp.parse(inputLine);
 
+                // out.println(clientRequest.toCSV());
+                // TODO: use response class
+                out.println("200," + clientRequest.toCSV());
+            }
+        }
+
+        private void closeConnection() {
             try {
                 in.close();
                 out.close();

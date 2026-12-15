@@ -25,7 +25,7 @@ public class Response {
 
         String[] splitted = text.split(",");
         r.statusCode = Integer.parseInt(splitted[0]);
-        r.text = text.split(",")[1];
+        r.text = text;
 
         return r;
     }
