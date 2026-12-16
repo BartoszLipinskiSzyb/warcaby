@@ -20,4 +20,8 @@ public class CreateGameRequest extends Request {
 
 		return new CreateGameRequest(csvArguments[1]);
 	}
+
+    public String getGameCode() {
+        return gameCode;
+    }
 }

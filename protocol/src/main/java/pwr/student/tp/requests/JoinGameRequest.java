@@ -19,4 +19,8 @@ public class JoinGameRequest extends Request {
 
 		return new JoinGameRequest(csvArguments[1]);
 	}
+
+    public String getGameCode() {
+        return this.gameCode;
+    }
 }

@@ -1,24 +1,29 @@
 package pwr.student.tp.responses;
 
 public class Response {
-    private int statusCode;
-    private String text;
-    private boolean broadcast;
+    public enum ResponseType {
+        update_board,
+        print_message,
+        end_game
+    };
 
-    public Response(int code, String respMsg, boolean broadcast) {
-        this.statusCode = code;
+    protected ResponseType type;
+    protected String text;
+    protected boolean broadcast;
+
+    public Response(String respMsg, boolean broadcast) {
         this.text = respMsg;
         this.broadcast = broadcast;
     }
-    private Response() {
+    protected Response() {
     }
 
     public String getText() {
         return this.text;
     }
 
-    public int getStatusCode() {
-        return this.statusCode;
+    public ResponseType getType() {
+        return this.type;
     }
 
     public boolean isBroadcast() {
@@ -29,13 +34,13 @@ public class Response {
         Response r = new Response();
 
         String[] splitted = text.split(",");
-        r.statusCode = Integer.parseInt(splitted[0]);
+        // r.type = Integer.parseInt(splitted[0
         r.text = text;
 
         return r;
     }
 
     public String toCSV() {
-        return this.statusCode + "," + this.text;
+        return type.toString() + "," + this.text;
     }
 }

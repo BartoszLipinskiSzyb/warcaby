@@ -8,7 +8,7 @@ public class MoveRequest extends Request {
         this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));
     }
 
-    private final class Move {
+    public final class Move {
         private Point from;
         private Point to;
 
@@ -16,14 +16,30 @@ public class MoveRequest extends Request {
             this.from = from;
             this.to = to;
         }
+
+        public Point getFrom() {
+            return this.from;
+        }
+
+        public Point getTo() {
+            return this.to;
+        }
     }
-    private final class Point {
+    public final class Point {
         private int x;
         private int y;
 
         public Point(int x, int y) {
             this.x = x;
             this.y = y;
+        }
+
+        public int getX() {
+            return this.x;
+        }
+
+        public int getY() {
+            return this.y;
         }
     }
 
