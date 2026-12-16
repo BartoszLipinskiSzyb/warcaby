@@ -4,10 +4,12 @@ public class board {
     private int black_pieces;
     private int white_pieces;
     private piece[][] board;
+    private boolean is_white_turn;
     public board() {
         black_pieces = 12;
         white_pieces = 12;
         board = new piece[8][8];
+        is_white_turn = true;
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 if ((i + j) % 2 == 1) {
@@ -40,14 +42,40 @@ public class board {
     public int getWhitePieces() {
         return white_pieces;
     }
-    public void move(int fromX, int fromY, int toX, int toY) {
-        if (board[fromX][fromY] != null && board[toX][toY] == null) {
-            board[toX][toY] = board[fromX][fromY];
-            board[fromX][fromY] = null;
+    private boolean isValidPosition(int x, int y) {
+        return x >= 0 && x < 8 && y >= 0 && y < 8;
+    }
+    private boolean isValidTravel(int fromX, int fromY, int toX, int toY) {
+        int forwardDirection = is_white_turn ? -1 : 1;
+       if(fromY - toY <= forwardDirection * board[fromX][fromY].getRange() && Math.abs(fromX-toX) <= board[fromX][fromY].getRange()) {
+           return true;
+       }
+       else if(fromY - toY==2 && Math.abs(fromX-toX)==2){
+           int midX = (fromX + toX) / 2;
+           int midY = (fromY + toY) / 2;
+           if(board[midX][midY]!=null && board[midX][midY].getColor()!=board[fromX][fromY].getColor()){
+               return true;
+           }
+
+       }
+        // single take
+       return false;
+    }
+    public void switchTurn() {
+        is_white_turn = !is_white_turn;
+    }
+    public boolean move(int fromX, int fromY, int toX, int toY) {
+        if(isValidPosition(fromX, fromY) && isValidPosition(toX, toY)) {
+            if (board[fromX][fromY] != null && board[toX][toY] == null) {
+                if (isValidTravel(fromX, fromY, toX, toY)) {
+                    //do something
+                    board[toX][toY] = board[fromX][fromY];
+                    board[fromX][fromY] = null;
+                    return true;
+                }
+            }
         }
-        else {
-            throw new IllegalArgumentException("Invalid move");
-        }
+        return false;
     }
     
 }

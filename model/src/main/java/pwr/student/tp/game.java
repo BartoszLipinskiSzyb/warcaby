@@ -15,5 +15,18 @@ public class game {
             is_game_over = true;
         }
     }
+    public void make_move(int fromX, int fromY, int toX, int toY, boolean is_white) 
+    {
+        if (is_white != is_white_turn) {
+            return;
+        }
+        if (board.move(fromX, fromY, toX, toY)) {
+            board.switchTurn();
+            check_game_over();
+        }
+    }
+    public String get_board_state() {
+        return board.toString();
+    }
     
 }
