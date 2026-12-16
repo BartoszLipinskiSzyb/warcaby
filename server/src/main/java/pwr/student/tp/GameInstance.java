@@ -35,7 +35,6 @@ public class GameInstance {
 
     public void makeMove(Move m, ClientHandler player) {
         // X and Y swapped to compensate for swapped X and Y meaning in server and model
-        System.out.println(player);
         g.make_move(m.getFrom().getY(), m.getFrom().getX(), m.getTo().getY(), m.getTo().getX(), player1.equals(player));
     }
 

@@ -8,6 +8,7 @@ import java.net.Socket;
 
 import pwr.student.tp.requests.Request;
 import pwr.student.tp.responses.Response;
+import pwr.student.tp.responses.SetColorResponse;
 
 public class ClientHandler extends Thread {
     private Socket clientSocket;
@@ -57,7 +58,8 @@ public class ClientHandler extends Thread {
                 inputLine = in.readLine();
             } catch (IOException e) {
                 System.out.println("Error while reading line from client");
-                continue;
+                closeConnection();
+                return;
             }
 
             if (inputLine == null) {
@@ -68,12 +70,13 @@ public class ClientHandler extends Thread {
             Response res = s.re.executeRequest(clientRequest, this);
 
             if (res.isBroadcast()) {
-                // TODO: replace with observer pattern
-                for (ClientHandler client : s.clients) {
-                    if ((client.joinedGameCode).equals(this.joinedGameCode)) {
-                        client.out.println(res.toCSV());
-                    }
-                }
+                GameInstance currentGame = s.re.getGame(joinedGameCode);
+                // TODO: random white black color
+                currentGame.getPlayer1().out.println(new SetColorResponse(true).toCSV());
+                currentGame.getPlayer2().out.println(new SetColorResponse(false).toCSV());
+
+                currentGame.getPlayer1().out.println(res.toCSV());
+                currentGame.getPlayer2().out.println(res.toCSV());
             } else {
                 out.println(res.toCSV());
             }

@@ -11,6 +11,8 @@ public class CLIClient extends Client {
     private static final String CONSOLE_PROMPT_SYMBOL = "";
     private static final String IFS = " ";
 
+    BoardAdapter boardAdapter = new BoardAdapter();
+
     public static void main(String[] args) {
         String ip = args[0];
         int port = Integer.parseInt(args[1]);
@@ -93,8 +95,12 @@ public class CLIClient extends Client {
         if (type != null) {
             switch (type) {
                 case update_board:
-                    String board = res.getText().replaceAll(Response.CSV_LINE_DELIMITER, "\n");
-                    System.out.println(board);
+                    boardAdapter.updateFromCSV(res.getText());
+                    System.out.println(boardAdapter.getPrettyPerspective());
+                    return;
+
+                case set_color:
+                    boardAdapter.setIsWhite("white".equals(res.getText()));
                     return;
 
                 case print_message:

@@ -35,4 +35,8 @@ public class RequestExecutor {
         }
         return factory.apply(req).execute(caller);
     }
+
+    public GameInstance getGame(String gameCode) {
+        return games.get(gameCode);
+    }
 }

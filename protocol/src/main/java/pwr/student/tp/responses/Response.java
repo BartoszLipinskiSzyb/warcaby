@@ -6,6 +6,7 @@ public class Response extends CSVSerializable {
     public enum ResponseType {
         update_board,
         print_message,
+        set_color,
         end_game
     };
 
