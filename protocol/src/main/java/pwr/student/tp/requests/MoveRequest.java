@@ -2,13 +2,12 @@ package pwr.student.tp.requests;
 
 public class MoveRequest extends Request {
     private Move move;
+    public static RequestType type = RequestType.move;
 
     public MoveRequest(int xFrom, int yFrom, int xTo, int yTo) {
-        this.type = RequestType.MOVE;
         this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));
     }
 
-    // temporary
     private final class Move {
         private Point from;
         private Point to;
@@ -17,7 +16,6 @@ public class MoveRequest extends Request {
             this.from = from;
             this.to = to;
         }
-
     }
     private final class Point {
         private int x;
@@ -30,7 +28,7 @@ public class MoveRequest extends Request {
     }
 
     public String toCSV() {
-        return "move," + this.move.from.x + "," + this.move.from.y + "," + this.move.to.x + "," + this.move.to.y;
+        return type.toString() + "," + this.move.from.x + "," + this.move.from.y + "," + this.move.to.x + "," + this.move.to.y;
     }
 
 	public static Request fromCSV(String[] csvArguments) {
@@ -47,4 +45,8 @@ public class MoveRequest extends Request {
             return null;
         }
 	}
+
+    public Move getMove() {
+        return this.move;
+    }
 }   

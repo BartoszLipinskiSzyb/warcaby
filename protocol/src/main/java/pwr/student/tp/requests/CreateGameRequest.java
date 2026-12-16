@@ -2,15 +2,15 @@ package pwr.student.tp.requests;
 
 public class CreateGameRequest extends Request {
     private String gameCode;
+    public static RequestType type = RequestType.create;
 
     public CreateGameRequest(String gameCode) {
-        this.type = RequestType.CREATE;
         this.gameCode = gameCode;
     }
 
 	@Override
 	public String toCSV() {
-        return "create," + gameCode;
+        return type.toString() + "," + gameCode;
 	}
 
 	public static Request fromCSV(String[] csvArguments) {

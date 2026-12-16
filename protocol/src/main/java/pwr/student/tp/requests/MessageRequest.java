@@ -2,15 +2,15 @@ package pwr.student.tp.requests;
 
 public class MessageRequest extends Request {
     private String message;
+    public static RequestType type = RequestType.message;
 
     public MessageRequest(String message) {
-        this.type = RequestType.MESSAGE;
         this.message = message;
     }
 
 	@Override
 	public String toCSV() {
-        return "message," + message;
+        return type.toString() + "," + message;
 	}
 
 	public static Request fromCSV(String[] csvArguments) {

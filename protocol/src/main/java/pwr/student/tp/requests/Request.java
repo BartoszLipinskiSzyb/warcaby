@@ -2,12 +2,12 @@ package pwr.student.tp.requests;
 
 public abstract class Request {
     public enum RequestType {
-        CREATE,
-        JOIN,
-        MOVE,
-        MESSAGE
+        create,
+        join,
+        move,
+        message
     }
 
-    RequestType type;
+    public RequestType type;
     public abstract String toCSV();
 }

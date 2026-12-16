@@ -38,45 +38,36 @@ public class CLIClient extends Client {
         String[] splitted = userInput.split(IFS);
 
         Request req = null;
-        // TODO: use request factory
         switch (splitted[0]) {
-            case "create":
-            case "c":
-                if (splitted.length != 2) {
-                    System.out.println("Usage: create gameCode");
-                    break;
-                }
-                req = new CreateGameRequest(splitted[1]);
-                break;
-            case "join":
-            case "j":
-                if (splitted.length != 2) {
-                    System.out.println("Usage: join gameCode");
-                    break;
-                }
-                req = new JoinGameRequest(splitted[1]);
-                break;
             case "help":
             case "h":
                 System.out.println("create/c gameCode - start game that can be joined by " + CONSOLE_PROMPT_SYMBOL + "join/j gameCode\njoin gameCode - use code to join\nmove/m xFrom yFrom xTo yTo - move pawn on the board\nhelp/h - display this message\nexit/x/bye - disconnect and exit application");
                 break;
-            case "move":
-            case "m":
-                if (splitted.length != 5) {
-                    System.out.println("Usage: move xFrom yFrom xTo yTo");
-                    break;
-                }
-                try {
-                    int xFrom = Integer.parseInt(splitted[1]);
-                    int yFrom = Integer.parseInt(splitted[2]);
-                    int xTo = Integer.parseInt(splitted[3]);
-                    int yTo = Integer.parseInt(splitted[4]);
-                    req = new MoveRequest(xFrom, yFrom, xTo, yTo);
-                } catch (NumberFormatException e) {
-                    System.out.println("Usage: move xFrom yFrom xTo yTo");
-                    break;
+
+            case "create":
+            case "c":
+                req = CreateGameRequest.fromCSV(splitted);
+                if (req == null) {
+                    System.out.println("Usage: create gameCode");
                 }
                 break;
+
+            case "join":
+            case "j":
+                req = JoinGameRequest.fromCSV(splitted);
+                if (req == null) {
+                    System.out.println("Usage: join gameCode");
+                }
+                break;
+
+            case "move":
+            case "m":
+                req = MoveRequest.fromCSV(splitted);
+                if (req == null) {
+                    System.out.println("Usage: move xFrom yFrom xTo yTo");
+                }
+                break;
+
             case "exit":
             case "x":
             case "bye":
@@ -89,6 +80,7 @@ public class CLIClient extends Client {
                 }
                 System.exit(0);
                 break;
+
             default:
                 System.out.println("Incorrect command. See " + CONSOLE_PROMPT_SYMBOL + "help");
         }

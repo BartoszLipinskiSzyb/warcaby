@@ -6,23 +6,30 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 
 import pwr.student.tp.requests.CreateGameRequest;
 import pwr.student.tp.requests.JoinGameRequest;
 import pwr.student.tp.requests.MessageRequest;
 import pwr.student.tp.requests.MoveRequest;
 import pwr.student.tp.requests.Request;
+import pwr.student.tp.responses.Response;
 
 public class Server {
     private ServerSocket serverSocket;
     private RequestParser rp;
+    private RequestExecutor re;
+    public List<ClientHandler> clients;
 
     public static void main(String[] args) {
         Server s = new Server();
-        s.rp = new RequestParser().register("join", JoinGameRequest::fromCSV)
-                                  .register("create", CreateGameRequest::fromCSV)
-                                  .register("move", MoveRequest::fromCSV)
-                                  .register("message", MessageRequest::fromCSV);
+        s.clients = new ArrayList<>();
+        s.rp = new RequestParser().register(JoinGameRequest.type, JoinGameRequest::fromCSV)
+                                  .register(CreateGameRequest.type, CreateGameRequest::fromCSV)
+                                  .register(MoveRequest.type, MoveRequest::fromCSV)
+                                  .register(MessageRequest.type, MessageRequest::fromCSV);
+        s.re = new RequestExecutor();
         s.start(54321);
     }
 
@@ -35,7 +42,9 @@ public class Server {
 
         while (true) {
             try {
-                new ClientHandler(serverSocket.accept(), this).start();
+                ClientHandler client = new ClientHandler(serverSocket.accept(), this);
+                clients.add(client);
+                client.start();
             } catch (IOException e) {
                 System.out.println("Error while accepting client connection: " + e.getMessage());
             }
@@ -62,6 +71,7 @@ public class Server {
         }
 
         public void run() {
+            System.out.println("Joining client number " + s.clients.size());
             if(!setupStreams()) {
                 return;
             }
@@ -104,13 +114,21 @@ public class Server {
                 System.out.println(inputLine);
                 Request clientRequest = s.rp.parse(inputLine);
 
-                // out.println(clientRequest.toCSV());
-                // TODO: use response class
-                out.println("200," + clientRequest.toCSV());
+                Response res = s.re.executeRequest(clientRequest);
+
+                if (res.isBroadcast()) {
+                    System.out.println(s.clients.size());
+                    for (ClientHandler client : s.clients) {
+                        client.out.println(res.toCSV());
+                    }
+                } else {
+                    out.println(res.toCSV());
+                }
             }
         }
 
         private void closeConnection() {
+            s.clients.remove(this);
             try {
                 in.close();
                 out.close();

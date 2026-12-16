@@ -5,12 +5,13 @@ import java.util.Map;
 import java.util.function.Function;
 
 import pwr.student.tp.requests.Request;
+import pwr.student.tp.requests.Request.RequestType;
 
 public class RequestParser {
     private final Map<String, Function<String[], Request>> requestFactoryMethods = new HashMap<>();
 
-    public RequestParser register(String command, Function<String[], Request> requestFactoryMethod) {
-        requestFactoryMethods.put(command, requestFactoryMethod);
+    public RequestParser register(RequestType type, Function<String[], Request> requestFactoryMethod) {
+        requestFactoryMethods.put(type.toString().toLowerCase(), requestFactoryMethod);
         return this;
     }
 

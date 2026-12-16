@@ -3,10 +3,12 @@ package pwr.student.tp.responses;
 public class Response {
     private int statusCode;
     private String text;
+    private boolean broadcast;
 
-    public Response(int code, String respMsg) {
+    public Response(int code, String respMsg, boolean broadcast) {
         this.statusCode = code;
         this.text = respMsg;
+        this.broadcast = broadcast;
     }
     private Response() {
     }
@@ -19,7 +21,10 @@ public class Response {
         return this.statusCode;
     }
 
-    // TODO: zastanowić się jak ujednolicić formę zapytań i odpowiedzi
+    public boolean isBroadcast() {
+        return this.broadcast;
+    }
+
     public static Response fromCSV(String text) {
         Response r = new Response();
 
