@@ -13,14 +13,14 @@ public class SerializationTest {
     public void joinGameSerializationTest() {
         JoinGameRequest req = new JoinGameRequest("gameCode");
         String serialized = req.toCSV();
-        JoinGameRequest reqRecreated = JoinGameRequest.fromCSV(serialized.split(Request.CSV_DELIMITER));
+        JoinGameRequest reqRecreated = new JoinGameRequest().fromCSV(serialized.split(Request.CSV_DELIMITER));
         assertEquals(serialized, reqRecreated.toCSV());
     }
 
     @Test
     public void joinGameInvalidCodeShouldYieldNull() {
         JoinGameRequest req = new JoinGameRequest("invalid,code");
-        JoinGameRequest recreated = JoinGameRequest.fromCSV(req.toCSV().split(Request.CSV_DELIMITER));
+        JoinGameRequest recreated = new JoinGameRequest().fromCSV(req.toCSV().split(Request.CSV_DELIMITER));
         assertNull(recreated);
     }
 }

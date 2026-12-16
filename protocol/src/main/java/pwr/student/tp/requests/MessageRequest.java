@@ -8,16 +8,19 @@ public class MessageRequest extends Request {
         this.message = message;
     }
 
+    public MessageRequest() {}
+
 	@Override
 	public String toCSV() {
         return type.toString() + CSV_DELIMITER + message;
 	}
 
-	public static Request fromCSV(String[] csvArguments) {
+	public MessageRequest fromCSV(String[] csvArguments) {
         if (csvArguments.length != 2) {
             return null;
         }
-        return new MessageRequest(csvArguments[1]);
+        this.message = csvArguments[1];
+        return this;
 	}
 }
 

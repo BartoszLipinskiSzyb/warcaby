@@ -8,17 +8,20 @@ public class CreateGameRequest extends Request {
         this.gameCode = gameCode;
     }
 
+    public CreateGameRequest() {}
+
 	@Override
 	public String toCSV() {
         return type.toString() + CSV_DELIMITER + gameCode;
 	}
 
-	public static Request fromCSV(String[] csvArguments) {
+	public CreateGameRequest fromCSV(String[] csvArguments) {
         if (csvArguments.length != 2) {
             return null;
         }
 
-		return new CreateGameRequest(csvArguments[1]);
+        this.gameCode = csvArguments[1];
+        return this;
 	}
 
     public String getGameCode() {

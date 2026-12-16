@@ -8,6 +8,8 @@ public class MoveRequest extends Request {
         this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));
     }
 
+    public MoveRequest() {}
+
     public final class Move {
         private Point from;
         private Point to;
@@ -43,6 +45,7 @@ public class MoveRequest extends Request {
         }
     }
 
+    @Override
     public String toCSV() {
         return type.toString() + CSV_DELIMITER +
                this.move.from.x + CSV_DELIMITER +
@@ -51,7 +54,7 @@ public class MoveRequest extends Request {
                this.move.to.y;
     }
 
-	public static Request fromCSV(String[] csvArguments) {
+	public MoveRequest fromCSV(String[] csvArguments) {
         if (csvArguments.length != 5) {
             return null;
         }
@@ -60,7 +63,8 @@ public class MoveRequest extends Request {
             int yFrom = Integer.parseInt(csvArguments[2]);
             int xTo = Integer.parseInt(csvArguments[3]);
             int yTo = Integer.parseInt(csvArguments[4]);
-            return new MoveRequest(xFrom, yFrom, xTo, yTo);
+            this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));
+            return this;
         } catch (NumberFormatException e) {
             return null;
         }

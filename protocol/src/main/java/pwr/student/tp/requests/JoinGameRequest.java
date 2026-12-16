@@ -8,16 +8,19 @@ public class JoinGameRequest extends Request {
         this.gameCode = gameCode;
     }
 
+    public JoinGameRequest() {}
+
 	public String toCSV() {
         return type.toString() + CSV_DELIMITER + gameCode;
 	}
 
-    public static JoinGameRequest fromCSV(String[] csvArguments) {
+    public JoinGameRequest fromCSV(String[] csvArguments) {
         if (csvArguments.length != 2) {
             return null;
         }
 
-		return new JoinGameRequest(csvArguments[1]);
+        this.gameCode = csvArguments[1];
+        return this;
 	}
 
     public String getGameCode() {

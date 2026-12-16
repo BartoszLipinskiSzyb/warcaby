@@ -45,7 +45,7 @@ public class CLIClient extends Client {
 
             case "create":
             case "c":
-                req = CreateGameRequest.fromCSV(splitted);
+                req = new CreateGameRequest().fromCSV(splitted);
                 if (req == null) {
                     System.out.println("Usage: create gameCode");
                 }
@@ -53,7 +53,7 @@ public class CLIClient extends Client {
 
             case "join":
             case "j":
-                req = JoinGameRequest.fromCSV(splitted);
+                req = new JoinGameRequest().fromCSV(splitted);
                 if (req == null) {
                     System.out.println("Usage: join gameCode");
                 }
@@ -61,7 +61,7 @@ public class CLIClient extends Client {
 
             case "move":
             case "m":
-                req = MoveRequest.fromCSV(splitted);
+                req = new MoveRequest().fromCSV(splitted);
                 if (req == null) {
                     System.out.println("Usage: move xFrom yFrom xTo yTo");
                 }

@@ -9,8 +9,6 @@ import pwr.student.tp.requests.CreateGameRequest;
 import pwr.student.tp.requests.JoinGameRequest;
 import pwr.student.tp.requests.MessageRequest;
 import pwr.student.tp.requests.MoveRequest;
-import pwr.student.tp.requests.Request;
-import pwr.student.tp.responses.Response;
 
 public class Server {
     private ServerSocket serverSocket;
@@ -21,10 +19,10 @@ public class Server {
     public static void main(String[] args) {
         Server s = new Server();
         s.clients = new ArrayList<>();
-        s.rp = new RequestParser().register(JoinGameRequest.type, JoinGameRequest::fromCSV)
-                                  .register(CreateGameRequest.type, CreateGameRequest::fromCSV)
-                                  .register(MoveRequest.type, MoveRequest::fromCSV)
-                                  .register(MessageRequest.type, MessageRequest::fromCSV);
+        s.rp = new RequestParser().register(JoinGameRequest.type, csv -> new JoinGameRequest().fromCSV(csv))
+                                  .register(CreateGameRequest.type, csv -> new CreateGameRequest().fromCSV(csv))
+                                  .register(MoveRequest.type, csv -> new MoveRequest().fromCSV(csv))
+                                  .register(MessageRequest.type, csv -> new MessageRequest().fromCSV(csv));
         s.re = new RequestExecutor();
         s.start(54321);
     }
