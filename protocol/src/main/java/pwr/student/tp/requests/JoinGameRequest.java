@@ -2,7 +2,7 @@ package pwr.student.tp.requests;
 
 public class JoinGameRequest extends Request {
     private String gameCode;
-    public static RequestType type = RequestType.join;
+    public static final RequestType type = RequestType.join;
 
     public JoinGameRequest(String gameCode) {
         this.gameCode = gameCode;

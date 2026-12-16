@@ -2,7 +2,7 @@ package pwr.student.tp.requests;
 
 public class CreateGameRequest extends Request {
     private String gameCode;
-    public static RequestType type = RequestType.create;
+    public static final RequestType type = RequestType.create;
 
     public CreateGameRequest(String gameCode) {
         this.gameCode = gameCode;

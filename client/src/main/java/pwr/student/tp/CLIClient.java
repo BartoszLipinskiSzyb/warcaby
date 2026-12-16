@@ -8,7 +8,7 @@ import pwr.student.tp.responses.Response.ResponseType;
 import pwr.student.tp.requests.*;
 
 public class CLIClient extends Client {
-    private static final String CONSOLE_PROMPT_SYMBOL = "> ";
+    private static final String CONSOLE_PROMPT_SYMBOL = "";
     private static final String IFS = " ";
 
     public static void main(String[] args) {
@@ -27,10 +27,7 @@ public class CLIClient extends Client {
             String userInput = con.readLine().trim();
             Request req = c.processUserInput(userInput);
             if (req != null) {
-                Response res = c.sendMessage(req);
-                if (res != null) {
-                    c.processResponse(res);
-                }
+                c.sendMessage(req);
             }
         }
     }

@@ -39,7 +39,7 @@ public class RequestExecutor {
 
         GameInstance newGame = new GameInstance();
         newGame.setPlayer1(lastCaller);
-        games.put(req.getGameCode(), new GameInstance());
+        games.put(req.getGameCode(), newGame);
 
         lastCaller.joinedGameCode = req.getGameCode();
 
@@ -51,7 +51,7 @@ public class RequestExecutor {
             return new PrintMessageResponse("Game doesn't exist. Try creating a game", false);
         }
         GameInstance joinedGame = games.get(req.getGameCode());
-        if (joinedGame.getPlayer2() == null) {
+        if (joinedGame.getPlayer2() == null || joinedGame.getPlayer1() != lastCaller) {
             joinedGame.setPlayer2(lastCaller);
             lastCaller.joinedGameCode = req.getGameCode();
             return new UpdateBoardResponse(joinedGame.getSerializedBoard());

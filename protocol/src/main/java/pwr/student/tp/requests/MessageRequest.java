@@ -2,7 +2,7 @@ package pwr.student.tp.requests;
 
 public class MessageRequest extends Request {
     private String message;
-    public static RequestType type = RequestType.message;
+    public static final RequestType type = RequestType.message;
 
     public MessageRequest(String message) {
         this.message = message;

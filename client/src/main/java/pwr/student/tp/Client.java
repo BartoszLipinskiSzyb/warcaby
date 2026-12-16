@@ -23,18 +23,28 @@ public abstract class Client {
             return false;
         }
 
+        new Thread(() -> {
+            try {
+                awaitFromServer();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        }).start();
+
+
         return true;
     }
 
-    public Response sendMessage(Request req) {
-        out.println(req.toCSV());
-        Response resp = null;
-        try {
-            resp = Response.fromCSV(in.readLine());
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+    public void awaitFromServer() throws Exception {
+        while (true) {
+            Response res = Response.fromCSV(in.readLine());
+            processResponse(res);
         }
-        return resp;
+    }
+
+
+    public void sendMessage(Request req) {
+        out.println(req.toCSV());
     }
 
     public void stopConnection() throws IOException {

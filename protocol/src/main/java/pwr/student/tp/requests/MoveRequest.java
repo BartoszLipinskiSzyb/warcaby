@@ -2,7 +2,7 @@ package pwr.student.tp.requests;
 
 public class MoveRequest extends Request {
     private Move move;
-    public static RequestType type = RequestType.move;
+    public static final RequestType type = RequestType.move;
 
     public MoveRequest(int xFrom, int yFrom, int xTo, int yTo) {
         this.move = new Move(new Point(xFrom, yFrom), new Point(xTo, yTo));

@@ -70,7 +70,11 @@ public class ClientHandler extends Thread {
             if (res.isBroadcast()) {
                 System.out.println(s.clients.size());
                 for (ClientHandler client : s.clients) {
-                    client.out.println(res.toCSV());
+                    // System.out.println("Considering client " + client.toString());
+                    // if (client.joinedGameCode == this.joinedGameCode) {
+                        System.out.println("Sending to client " + client.toString());
+                        client.out.println(res.toCSV());
+                    // }
                 }
             } else {
                 out.println(res.toCSV());
