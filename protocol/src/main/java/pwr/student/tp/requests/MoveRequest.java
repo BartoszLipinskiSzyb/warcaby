@@ -44,7 +44,11 @@ public class MoveRequest extends Request {
     }
 
     public String toCSV() {
-        return type.toString() + "," + this.move.from.x + "," + this.move.from.y + "," + this.move.to.x + "," + this.move.to.y;
+        return type.toString() + CSV_DELIMITER +
+               this.move.from.x + CSV_DELIMITER +
+               this.move.from.y + CSV_DELIMITER +
+               this.move.to.x + CSV_DELIMITER +
+               this.move.to.y;
     }
 
 	public static Request fromCSV(String[] csvArguments) {

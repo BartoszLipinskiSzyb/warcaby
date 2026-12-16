@@ -20,6 +20,7 @@ public class CLIClient extends Client {
             System.out.println("Error while establishing connection with server");
             return;
         }
+
         Console con = System.console();
         while (true) {
             System.out.print(CONSOLE_PROMPT_SYMBOL);
@@ -95,7 +96,7 @@ public class CLIClient extends Client {
         if (type != null) {
             switch (type) {
                 case update_board:
-                    String board = res.getText().replaceAll(";", "\n");
+                    String board = res.getText().replaceAll(Response.CSV_LINE_DELIMITER, "\n");
                     System.out.println(board);
                     return;
 

@@ -1,8 +1,8 @@
 package pwr.student.tp.responses;
 
-import pwr.student.tp.requests.Request.RequestType;
+import pwr.student.tp.CSVSerializable;
 
-public class Response {
+public class Response extends CSVSerializable {
     public enum ResponseType {
         update_board,
         print_message,
@@ -35,7 +35,7 @@ public class Response {
     public static Response fromCSV(String text) {
         Response r = new Response();
 
-        String[] splitted = text.split(",", 2);
+        String[] splitted = text.split(CSV_DELIMITER, 2);
         r.type = ResponseType.valueOf(splitted[0]);
         r.text = splitted[1];
 
@@ -43,6 +43,6 @@ public class Response {
     }
 
     public String toCSV() {
-        return type.toString() + "," + this.text;
+        return type.toString() + CSV_DELIMITER + this.text;
     }
 }

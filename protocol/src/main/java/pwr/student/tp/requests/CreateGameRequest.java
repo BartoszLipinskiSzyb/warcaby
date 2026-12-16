@@ -10,7 +10,7 @@ public class CreateGameRequest extends Request {
 
 	@Override
 	public String toCSV() {
-        return type.toString() + "," + gameCode;
+        return type.toString() + CSV_DELIMITER + gameCode;
 	}
 
 	public static Request fromCSV(String[] csvArguments) {

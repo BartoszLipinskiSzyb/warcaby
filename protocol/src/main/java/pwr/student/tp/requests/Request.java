@@ -1,6 +1,8 @@
 package pwr.student.tp.requests;
 
-public abstract class Request {
+import pwr.student.tp.CSVSerializable;
+
+public abstract class Request extends CSVSerializable {
     public enum RequestType {
         create,
         join,

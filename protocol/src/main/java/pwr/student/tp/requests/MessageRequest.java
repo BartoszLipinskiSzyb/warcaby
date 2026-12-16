@@ -10,7 +10,7 @@ public class MessageRequest extends Request {
 
 	@Override
 	public String toCSV() {
-        return type.toString() + "," + message;
+        return type.toString() + CSV_DELIMITER + message;
 	}
 
 	public static Request fromCSV(String[] csvArguments) {

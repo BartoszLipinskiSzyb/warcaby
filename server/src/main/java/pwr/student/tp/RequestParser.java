@@ -16,7 +16,7 @@ public class RequestParser {
     }
 
     public Request parse(String csv) {
-        String[] splitted = csv.split(",");
+        String[] splitted = csv.split(Request.CSV_DELIMITER);
         Function<String[], Request> f = requestFactoryMethods.get(splitted[0]);
         return f != null ? f.apply(splitted) : null;
     }

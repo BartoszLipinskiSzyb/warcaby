@@ -9,10 +9,10 @@ public class JoinGameRequest extends Request {
     }
 
 	public String toCSV() {
-        return type.toString() + "," + gameCode;
+        return type.toString() + CSV_DELIMITER + gameCode;
 	}
 
-    public static Request fromCSV(String[] csvArguments) {
+    public static JoinGameRequest fromCSV(String[] csvArguments) {
         if (csvArguments.length != 2) {
             return null;
         }
