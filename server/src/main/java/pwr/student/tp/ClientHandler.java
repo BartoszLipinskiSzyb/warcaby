@@ -68,13 +68,11 @@ public class ClientHandler extends Thread {
             Response res = s.re.executeRequest(clientRequest, this);
 
             if (res.isBroadcast()) {
-                System.out.println(s.clients.size());
+                // TODO: replace with observer pattern
                 for (ClientHandler client : s.clients) {
-                    // System.out.println("Considering client " + client.toString());
-                    // if (client.joinedGameCode == this.joinedGameCode) {
-                        System.out.println("Sending to client " + client.toString());
+                    if ((client.joinedGameCode).equals(this.joinedGameCode)) {
                         client.out.println(res.toCSV());
-                    // }
+                    }
                 }
             } else {
                 out.println(res.toCSV());

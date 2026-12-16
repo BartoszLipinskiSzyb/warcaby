@@ -1,6 +1,7 @@
 package pwr.student.tp;
 
-//TODO: zamiast mnóstwa kontruktorów is setterów użyć wzorca builder
+import pwr.student.tp.requests.MoveRequest.Move;
+
 public class GameInstance {
     private game g;
     private ClientHandler player1;
@@ -32,9 +33,13 @@ public class GameInstance {
         return this.player2;
     }
 
+    public void makeMove(Move m, ClientHandler player) {
+        // X and Y swapped to compensate for swapped X and Y meaning in server and model
+        System.out.println(player);
+        g.make_move(m.getFrom().getY(), m.getFrom().getX(), m.getTo().getY(), m.getTo().getX(), player1.equals(player));
+    }
+
     public String getSerializedBoard() {
-        // TODO: return game.board.toString()
-        // MOCK: starting board
-        return ".w.w.w.w;w.w.w.w.;.w.w.w.w;........;........;b.b.b.b.;.b.b.b.b;b.b.b.b.;";
+        return g.get_board_state().replaceAll("\n", ";");
     }
 }
