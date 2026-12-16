@@ -4,6 +4,7 @@ import java.io.Console;
 import java.io.IOException;
 
 import pwr.student.tp.responses.*;
+import pwr.student.tp.responses.Response.ResponseType;
 import pwr.student.tp.requests.*;
 
 public class CLIClient extends Client {
@@ -90,6 +91,23 @@ public class CLIClient extends Client {
 
 	@Override
 	protected void processResponse(Response res) {
-        System.out.println(res.getText());
+        ResponseType type = res.getType();
+        if (type != null) {
+            switch (type) {
+                case update_board:
+                    String board = res.getText().replaceAll(";", "\n");
+                    System.out.println(board);
+                    return;
+
+                case print_message:
+                    System.out.println(res.getText());
+                    return;
+
+                default:
+                    break;
+            }
+        }
+
+        System.out.println("Error: invalid server response header");
 	}
 }

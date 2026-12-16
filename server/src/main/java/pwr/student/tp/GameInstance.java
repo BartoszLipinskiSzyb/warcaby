@@ -35,6 +35,6 @@ public class GameInstance {
     public String getSerializedBoard() {
         // TODO: return game.board.toString()
         // MOCK: starting board
-        return ".w.w.w.w\nw.w.w.w.\n.w.w.w.w\n........\n........\nb.b.b.b.\n.b.b.b.b\nb.b.b.b.\n";
+        return ".w.w.w.w;w.w.w.w.;.w.w.w.w;........;........;b.b.b.b.;.b.b.b.b;b.b.b.b.;";
     }
 }

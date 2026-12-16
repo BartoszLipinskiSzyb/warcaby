@@ -1,5 +1,7 @@
 package pwr.student.tp.responses;
 
+import pwr.student.tp.requests.Request.RequestType;
+
 public class Response {
     public enum ResponseType {
         update_board,
@@ -33,9 +35,9 @@ public class Response {
     public static Response fromCSV(String text) {
         Response r = new Response();
 
-        String[] splitted = text.split(",");
-        // r.type = Integer.parseInt(splitted[0
-        r.text = text;
+        String[] splitted = text.split(",", 2);
+        r.type = ResponseType.valueOf(splitted[0]);
+        r.text = splitted[1];
 
         return r;
     }
