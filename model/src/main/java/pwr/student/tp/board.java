@@ -54,6 +54,7 @@ public class board {
            int midX = (fromX + toX) / 2;
            int midY = (fromY + toY) / 2;
            if(board[midX][midY]!=null && board[midX][midY].getColor()!=board[fromX][fromY].getColor()){
+                board[midX][midY].to_be_taken = true;
                return true;
            }
 
