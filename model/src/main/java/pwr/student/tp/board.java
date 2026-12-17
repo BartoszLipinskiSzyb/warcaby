@@ -47,7 +47,7 @@ public class board {
     }
     private boolean isValidTravel(int fromX, int fromY, int toX, int toY) {
         int forwardDirection = is_white_turn ? -1 : 1;
-       if(fromY - toY <= forwardDirection * board[fromX][fromY].getRange() && Math.abs(fromX-toX) <= board[fromX][fromY].getRange()) {
+       if(0 != fromY - toY && fromY - toY <= forwardDirection * board[fromX][fromY].getRange() && Math.abs(fromX-toX) <= board[fromX][fromY].getRange()) {
            return true;
        }
        else if(fromY - toY==2 && Math.abs(fromX-toX)==2){
@@ -64,6 +64,25 @@ public class board {
     public void switchTurn() {
         is_white_turn = !is_white_turn;
     }
+    public boolean isWhiteTurn() {
+        return is_white_turn;
+    }
+    public void removeTaken() {
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                if (board[i][j] != null && board[i][j].to_be_taken) {
+                    if (board[i][j].getColor() == piece.Color.WHITE) {
+                        white_pieces--;
+                    } else {
+                        black_pieces--;
+                    }
+                    board[i][j] = null;
+                }
+            }
+        }
+    }
+
+
     public boolean move(int fromX, int fromY, int toX, int toY) {
         if(isValidPosition(fromX, fromY) && isValidPosition(toX, toY)) {
             if (board[fromX][fromY] != null && board[toX][toY] == null) {
@@ -71,6 +90,7 @@ public class board {
                     //do something
                     board[toX][toY] = board[fromX][fromY];
                     board[fromX][fromY] = null;
+                    
                     return true;
                 }
             }

@@ -21,7 +21,9 @@ public class game {
             return;
         }
         if (board.move(fromX, fromY, toX, toY)) {
+            board.removeTaken();
             board.switchTurn();
+            is_white_turn = board.isWhiteTurn();
             check_game_over();
         }
     }
