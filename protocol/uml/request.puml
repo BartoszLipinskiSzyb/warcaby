@@ -1,0 +1,67 @@
+@startuml request
+hide empty members
+'hide [<<stereotype>> or alias] [empty members,members,empty attributes,attributes,empty methods,methods,circle,stereotype,class,interface,enum]
+abstract class Request {
+    +{abstract} toCSV(): String
+    +{abstract} fromCSV(): Request
+    +type: RequestType
+}
+
+enum RequestType {
+    create
+    join
+    move
+    message
+}
+
+Request -> RequestType
+
+class MoveRequest {
+    +type = RequestType.move
+    -move: Move
+    +getMove(): Move
+}
+
+class Move {
+    -from: Point
+    -to: Point
+
+    +Move(from, to)
+    +getFrom(): Point
+    +getTo(): Point
+}
+
+class Point {
+    -x: int
+    -y: int
+
+    +Point(x, y)
+    +getX(): int
+    +getY(): int
+}
+
+MoveRequest -> Move
+Move -> Point
+
+class MessageRequest {
+    +type = RequestType.message
+    text: String
+}
+
+class JoinGameRequest {
+    +type = RequestType.join
+    -gameCode: String
+    +getGameCode(): String
+}
+
+class CreateGameRequest {
+    +type = RequestType.create
+    -gameCode: String
+    +getGameCode(): String
+}
+
+MoveRequest --|> Request
+MessageRequest --|> Request
+JoinGameRequest --|> Request
+CreateGameRequest --|> Request
+@enduml

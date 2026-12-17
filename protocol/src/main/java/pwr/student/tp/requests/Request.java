@@ -12,4 +12,5 @@ public abstract class Request extends CSVSerializable {
 
     public RequestType type;
     public abstract String toCSV();
+    public abstract Request fromCSV(String[] csvArgs);
 }
