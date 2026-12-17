@@ -3,7 +3,7 @@ hide empty members
 'hide [<<stereotype>> or alias] [empty members,members,empty attributes,attributes,empty methods,methods,circle,stereotype,class,interface,enum]
 abstract class Request {
     +{abstract} toCSV(): String
-    +{abstract} fromCSV(): Request
+    +{abstract} fromCSV(String[]): Request
     +type: RequestType
 }
 
@@ -40,13 +40,8 @@ class Point {
     +getY(): int
 }
 
-MoveRequest -> Move
-Move -> Point
-
-class MessageRequest {
-    +type = RequestType.message
-    text: String
-}
+MoveRequest --> Move
+Move --> Point
 
 class JoinGameRequest {
     +type = RequestType.join
@@ -61,7 +56,40 @@ class CreateGameRequest {
 }
 
 MoveRequest --|> Request
-MessageRequest --|> Request
 JoinGameRequest --|> Request
 CreateGameRequest --|> Request
+
+package server {
+    class RequestExecutor {
+        -commands: Map<Class, Function<Request, Command>>
+        +executeRequest(req: Request, caller: ClientHandler): Response
+    }
+
+    interface Command {
+        +execute(caller: ClientHandler): Response
+    }
+
+    class CreateGameCommand
+    class JoinGameCommand
+    class MoveCommand
+
+    Command <|.. CreateGameCommand
+    Command <|.. JoinGameCommand
+    Command <|.. MoveCommand
+
+    RequestExecutor ..> Command : creates and executes
+
+    class RequestParser {
+        -requestFactoryMethods: Map<String, Function<String[], Request>>
+        +register(constructor: Supplier<Request>): RequestParser
+        +parse(csv: String): Request
+    }
+}
+
+CreateGameRequest ..> CreateGameCommand : <<maps to>>
+JoinGameRequest ..> JoinGameCommand : <<maps to>>
+MoveRequest ..> MoveCommand : <<maps to>>
+
+Request --> RequestParser : Request.toCSV() -> send -> RequestParser.parse()
+
 @enduml
