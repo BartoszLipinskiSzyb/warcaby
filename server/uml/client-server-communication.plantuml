@@ -1,0 +1,17 @@
+@startuml client-server-communication
+autoactivate on
+participant Client as c
+participant Server as s
+participant Model as m
+c -> s: request move
+s -> m: try to make the move
+
+alt move correct
+    m --> s: updated board
+    s --> c: updated board
+else move incorrect
+    m --> s: move incorrect
+    s --> c: move incorrect message
+end
+
+@enduml

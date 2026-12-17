@@ -1,3 +1,7 @@
 .mvn
 target
 .vscode
+.project
+.settings
+.classpath
+todo

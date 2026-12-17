@@ -97,5 +97,4 @@ public class board {
         }
         return false;
     }
-    
 }

@@ -1,0 +1,150 @@
+@startuml request
+hide empty members
+'hide [<<stereotype>> or alias] [empty members,members,empty attributes,attributes,empty methods,methods,circle,stereotype,class,interface,enum]
+
+package client {
+    class Client {
+
+    }
+    abstract class Request {
+        +{abstract} toCSV(): String
+        +{abstract} fromCSV(String[]): Request
+        +type: RequestType
+    }
+
+    enum RequestType {
+        create
+        join
+        move
+        message
+    }
+
+    Request -> RequestType
+
+    class MoveRequest {
+        +type = RequestType.move
+        -move: Move
+        +getMove(): Move
+    }
+
+    class Move {
+        -from: Point
+        -to: Point
+
+        +Move(from, to)
+        +getFrom(): Point
+        +getTo(): Point
+    }
+
+    class Point {
+        -x: int
+        -y: int
+
+        +Point(x, y)
+        +getX(): int
+        +getY(): int
+    }
+
+    MoveRequest --> Move
+    Move --> Point
+
+    class JoinGameRequest {
+        +type = RequestType.join
+        -gameCode: String
+        +getGameCode(): String
+    }
+
+    class CreateGameRequest {
+        +type = RequestType.create
+        -gameCode: String
+        +getGameCode(): String
+    }
+}
+
+MoveRequest --|> Request
+JoinGameRequest --|> Request
+CreateGameRequest --|> Request
+
+Client --> Request : creates
+
+package server {
+    class RequestExecutor {
+        -commands: Map<Class, Function<Request, Command>>
+        +executeRequest(req: Request, caller: ClientHandler): Response
+    }
+
+    interface Command {
+        +execute(caller: ClientHandler): Response
+    }
+
+    class CreateGameCommand
+    class JoinGameCommand
+    class MoveCommand
+
+    Command <|.. CreateGameCommand
+    Command <|.. JoinGameCommand
+    Command <|.. MoveCommand
+
+    RequestExecutor ..> Command : creates and executes
+
+    class RequestParser {
+        -requestFactoryMethods: Map<String, Function<String[], Request>>
+        +register(constructor: Supplier<Request>): RequestParser
+        +parse(csv: String): Request
+    }
+
+    class Server {
+        rp: RequestParser
+        re: RequestExecutor
+    }
+
+    class Response {
+    #type: ResponseType
+    #text: String
+    #broadcast: boolean
+    +Response(respMsg: String, broadcast: boolean)
+    #Response()
+    +getText(): String
+    +getType(): ResponseType
+    +isBroadcast(): boolean
+    +toCSV(): String
+    +{static} fromCSV(text: String): Response
+    }
+
+    enum ResponseType {
+        update_board
+        print_message
+        set_color
+        end_game
+    }
+
+    class PrintMessageResponse {
+        +PrintMessageResponse(respMsg: String, broadcast: boolean)
+    }
+
+    class UpdateBoardResponse {
+        +UpdateBoardResponse(serializedBoard: String)
+    }
+
+    class SetColorResponse {
+        +SetColorResponse(color: String)
+    }
+
+    Response <|-- PrintMessageResponse
+    Response <|-- UpdateBoardResponse
+    Response <|-- SetColorResponse
+    Response ..> ResponseType
+
+    RequestExecutor ..> Response : <<creates>>
+
+    CreateGameRequest ..> CreateGameCommand : <<maps to>>
+    JoinGameRequest ..> JoinGameCommand : <<maps to>>
+    MoveRequest ..> MoveCommand : <<maps to>>
+
+    Server -> RequestParser : request = rp.parse(requestCSV)
+    Server --> RequestExecutor : response = re.execute(equest)
+}
+
+Client --- Server : clientserver communication
+
+@enduml
