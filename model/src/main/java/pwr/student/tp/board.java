@@ -1,6 +1,11 @@
 package pwr.student.tp;
 
 public class board {
+    enum Color {
+        WHITE, BLACK
+    }
+    private move[] possible_moves;
+    private Color current_turn;
     private int black_pieces;
     private int white_pieces;
     private piece[][] board;
@@ -20,6 +25,32 @@ public class board {
                     }
                 }
             }
+        }
+    }
+    public move[] setPossibleMoves()
+    {
+        move[] takes = new move[32];
+        move[] non_takes = new move[32];
+        int takes_index = 0;
+        int non_takes_index = 0;
+        for(int i=0;i<8;i++)
+        {
+            for(int j=0;j<8;j++)
+            {
+                if(board[i][j]!=null && String.valueOf(board[i][j].getColor()) == String.valueOf(current_turn))
+                {   
+                    addMoves(i,j,takes,non_takes,takes_index,non_takes_index);
+                }
+
+            }
+        }
+        if(takes_index>0)
+        {
+            return takes;
+        }
+        else
+        {
+            return non_takes;
         }
     }
     public String toString() {
@@ -45,6 +76,44 @@ public class board {
     private boolean isValidPosition(int x, int y) {
         return x >= 0 && x < 8 && y >= 0 && y < 8;
     }
+    private void addMoves(int x, int y, move[] takes, move[] non_takes, int takes_index, int non_takes_index)
+    {
+        for(int k=0;k<board[x][y].forward_directions.length;k++)
+                    {
+                        for(int l=-1;l<2;l=l+2)
+                        {
+                                int r = board[x][y].getRange();
+                                for(int m=0;m<r;m++)
+                                {
+                                    int toY = x + ((board[x][y].forward_directions[k]) * (m + 1));
+                                    int toX = y + ((l) * (m + 1));
+                                    if(isValidPosition(toX,toY))
+                                    {
+                                        if(board[toX][toY]==null)
+                                        {
+                                            non_takes[non_takes_index] = new move(x,y,toX,toY,false);
+                                            non_takes_index++;
+                                        }
+                                        else if(board[toX][toY].getColor()!=board[x][y].getColor())
+                                        {
+                                            int jumpY = toY + ((board[x][y].forward_directions[k]));
+                                            int jumpX = toX + (l);
+                                            if(isValidPosition(jumpX,jumpY) && board[jumpX][jumpY]==null && !board[jumpX][jumpY].getToBeTaken())
+                                            {
+                                                takes[takes_index] = new move(x,y,jumpX,jumpY,true);
+                                                takes_index++;
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        break;
+                                    }
+                                
+                            }
+                        }
+                    }
+    }
     private boolean isValidTravel(int fromX, int fromY, int toX, int toY) {
         int forwardDirection = is_white_turn ? -1 : 1;
        if(0 != fromY - toY && fromY - toY <= forwardDirection * board[fromX][fromY].getRange() && Math.abs(fromX-toX) <= board[fromX][fromY].getRange()) {
@@ -54,7 +123,7 @@ public class board {
            int midX = (fromX + toX) / 2;
            int midY = (fromY + toY) / 2;
            if(board[midX][midY]!=null && board[midX][midY].getColor()!=board[fromX][fromY].getColor()){
-                board[midX][midY].to_be_taken = true;
+               board[midX][midY].to_be_taken = true;
                return true;
            }
 
@@ -64,6 +133,7 @@ public class board {
     }
     public void switchTurn() {
         is_white_turn = !is_white_turn;
+        current_turn = is_white_turn ? Color.WHITE : Color.BLACK;
     }
     public boolean isWhiteTurn() {
         return is_white_turn;

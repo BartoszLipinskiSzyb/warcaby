@@ -8,6 +8,7 @@ public class piece {
     boolean to_be_taken;
     String text_value;
     int range;
+    int[] forward_directions;
     public String getTextValue() {
         return text_value;
     }
@@ -16,5 +17,8 @@ public class piece {
     }
     public int getRange() {
         return range;
+    }
+    public boolean getToBeTaken() {
+        return to_be_taken;
     }
 }

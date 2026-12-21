@@ -11,6 +11,7 @@ public class queen extends pwr.student.tp.piece
         } else {
             this.text_value = "B";
         }
+        this.forward_directions = new int[]{1, -1};
     }
 
     
