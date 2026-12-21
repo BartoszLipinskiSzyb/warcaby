@@ -1,5 +1,6 @@
 package pwr.student.tp;
 
+// Pattern: Adapter
 // Adapter for CLI client purposes like displaying and rotating the board
 public class BoardAdapter {
     private piece[][] pieces;

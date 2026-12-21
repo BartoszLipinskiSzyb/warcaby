@@ -8,6 +8,7 @@ import pwr.student.tp.requests.Request;
 import pwr.student.tp.requests.Request.RequestType;
 
 public class RequestParser {
+    // Pattern: factory methods
     private final Map<String, Function<String[], Request>> requestFactoryMethods = new HashMap<>();
 
     public RequestParser register(RequestType type, Function<String[], Request> requestFactoryMethod) {
