@@ -8,11 +8,10 @@ import java.net.Socket;
 import pwr.student.tp.requests.Request;
 import pwr.student.tp.responses.Response;
 
-public abstract class Client {
+public class Client {
     private Socket clientSocket;
     private PrintWriter out;
     private BufferedReader in;
-
 
     public boolean startConnection(String ip, int port) {
         try {
@@ -53,5 +52,5 @@ public abstract class Client {
         clientSocket.close();
     }
 
-    protected abstract void processResponse(Response response);
+    protected void processResponse(Response response) {};
 }
