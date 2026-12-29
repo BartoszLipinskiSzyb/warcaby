@@ -8,10 +8,22 @@ import java.net.Socket;
 import pwr.student.tp.requests.Request;
 import pwr.student.tp.responses.Response;
 
-public class Client {
+public abstract class Client {
     private Socket clientSocket;
     private PrintWriter out;
     private BufferedReader in;
+
+    private boolean connected = false;
+
+    public boolean startConnection(String ip, String port) {
+        int portInt;
+        try {
+            portInt = Integer.parseInt(port);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        return startConnection(ip, portInt);
+    }
 
     public boolean startConnection(String ip, int port) {
         try {
@@ -19,6 +31,7 @@ public class Client {
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
         } catch (IOException | NumberFormatException e) {
+            this.connected = false;
             return false;
         }
 
@@ -31,6 +44,7 @@ public class Client {
         }).start();
 
 
+        this.connected = true;
         return true;
     }
 
@@ -47,10 +61,15 @@ public class Client {
     }
 
     public void stopConnection() throws IOException {
+        this.connected = false;
         in.close();
         out.close();
         clientSocket.close();
     }
 
-    protected void processResponse(Response response) {};
+    protected abstract void processResponse(Response response);
+
+    public boolean isConnected() {
+        return this.connected;
+    }
 }

@@ -89,7 +89,6 @@ public class CLIClient extends Client {
         return req;
     }
 
-	@Override
 	protected void processResponse(Response res) {
         ResponseType type = res.getType();
         if (type != null) {
